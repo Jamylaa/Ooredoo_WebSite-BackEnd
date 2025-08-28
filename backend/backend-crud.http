@@ -1,0 +1,276 @@
+### GESTION USER
+
+# CREATE User
+POST http://localhost:8061/api/users
+Content-Type: application/json
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "password123",
+  "role": "USER"
+}
+
+###
+# GET All Users
+GET http://localhost:8080/api/users
+
+###
+# GET User by ID
+GET http://localhost:8061/api/users/1
+
+###
+# UPDATE User
+PUT http://localhost:8061/api/users/1
+Content-Type: application/json
+
+{
+  "username": "updateduser",
+  "email": "updated@example.com",
+  "password": "newpassword",
+  "role": "ADMIN"
+}
+
+###
+# DELETE User
+DELETE http://localhost:8080/api/users/1
+
+### GESTION FORFAIT
+
+# CREATE Forfait
+POST http://localhost:8080/api/forfaits
+Content-Type: application/json
+
+{
+  "nom": "Forfait Gold",
+  "prix": 99.99,
+  "description": "Forfait premium"
+}
+
+###
+# GET All Forfaits
+GET http://localhost:8062/api/forfaits
+
+###
+# GET Forfait by ID
+GET http://localhost:8062/api/forfaits/9
+
+###
+# UPDATE Forfait
+PUT http://localhost:8062/api/forfaits/updateForfait/9
+ Content-Type: application/json
+
+{
+  "nom": "Forfait Silver",
+  "prix": 49.99,
+  "description": "Forfait standard"
+}
+
+###
+# DELETE Forfait
+DELETE http://localhost:8080/api/forfaits/1
+
+### GESTION FORMULAIRE
+
+# CREATE Formulaire
+POST http://localhost:8080/api/formulaires
+Content-Type: application/json
+
+{
+  "titre": "Formulaire d'inscription",
+  "description": "Formulaire pour nouveaux clients"
+}
+
+###
+# GET All Formulaires
+GET http://localhost:8080/api/formulaires
+
+###
+# GET Formulaire by ID
+GET http://localhost:8080/api/formulaires/1
+
+###
+# UPDATE Formulaire
+PUT http://localhost:8080/api/formulaires/1
+Content-Type: application/json
+
+{
+  "titre": "Formulaire de contact",
+  "description": "Formulaire pour contact client"
+}
+
+###
+# DELETE Formulaire
+DELETE http://localhost:8080/api/formulaires/1
+
+### GESTION PARTNERS
+
+# CREATE Partner
+POST http://localhost:8080/api/partners
+Content-Type: application/json
+
+{
+  "nom": "Partenaire X",
+  "type": "Gold"
+}
+
+###
+# GET All Partners
+GET http://localhost:8080/api/partners
+
+###
+# GET Partner by ID
+GET http://localhost:8080/api/partners/1
+
+###
+# UPDATE Partner
+PUT http://localhost:8080/api/partners/1
+Content-Type: application/json
+
+{
+  "nom": "Partenaire Y",
+  "type": "Silver"
+}
+
+###
+# DELETE Partner
+DELETE http://localhost:8080/api/partners/1 
+
+### AUTH CONTROLLER (EXEMPLES DÉTAILLÉS)
+
+# LOGIN
+POST http://localhost:8061/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "password123"
+}
+###
+# Réponse attendue : { "token": "..." }
+
+###
+# REGISTER (multipart/form-data, tous les champs)
+POST http://localhost:8061/api/auth/registerJson
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="username"
+
+testuser
+--WebAppBoundary
+Content-Disposition: form-data; name="password"
+
+password123
+--WebAppBoundary
+Content-Disposition: form-data; name="email"
+
+test@example.com
+--WebAppBoundary
+Content-Disposition: form-data; name="role"
+
+USER
+--WebAppBoundary
+Content-Disposition: form-data; name="isAdmin"
+
+false
+--WebAppBoundary
+Content-Disposition: form-data; name="isPartner"
+
+false
+--WebAppBoundary
+Content-Disposition: form-data; name="cin"
+
+12345678
+--WebAppBoundary
+Content-Disposition: form-data; name="address"
+
+123 rue de la Paix
+--WebAppBoundary
+Content-Disposition: form-data; name="dateOfBirth"
+
+1990-01-01
+--WebAppBoundary
+Content-Disposition: form-data; name="firstname"
+
+John
+--WebAppBoundary
+Content-Disposition: form-data; name="lastname"
+
+Doe
+--WebAppBoundary
+Content-Disposition: form-data; name="image"; filename="photo.jpg"
+Content-Type: image/jpeg
+
+<INSÈRE ICI LE BINAIRE DE L'IMAGE>
+--WebAppBoundary--
+# Tu peux aussi ajouter idRegion, idZone, idSecteur, idPos si besoin
+
+###
+# UPDATE PROFILE (multipart/form-data, tous les champs)
+PUT http://localhost:8061/api/auth/update
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+Authorization: Bearer <token>
+
+--WebAppBoundary
+Content-Disposition: form-data; name="firstname"
+
+Jane
+--WebAppBoundary
+Content-Disposition: form-data; name="lastname"
+
+Smith
+--WebAppBoundary
+Content-Disposition: form-data; name="address"
+
+456 avenue du Soleil
+--WebAppBoundary
+Content-Disposition: form-data; name="cin"
+
+87654321
+--WebAppBoundary
+Content-Disposition: form-data; name="email"
+
+newmail@example.com
+--WebAppBoundary
+Content-Disposition: form-data; name="dateOfBirth"
+
+1992-05-10
+--WebAppBoundary
+Content-Disposition: form-data; name="image"; filename="newphoto.jpg"
+Content-Type: image/jpeg
+
+<INSÈRE ICI LE BINAIRE DE L'IMAGE>
+--WebAppBoundary--
+# Seuls les champs envoyés seront mis à jour
+
+###
+# GET PROFILE
+GET http://localhost:8061/api/auth/profile
+Authorization: Bearer <token>
+
+###
+# GET PROFILE IMAGE
+GET http://localhost:8061/api/auth/profile/image
+Authorization: Bearer <token>
+# Réponse : image JPEG binaire
+
+###
+# CHECK USERNAME EXISTS
+GET http://localhost:8061/api/auth/exist-username?username=testuser
+# Réponse : { "exists": true }
+
+###
+# CHECK EMAIL EXISTS
+GET http://localhost:8061/api/auth/exist-email?email=test@example.com
+# Réponse : { "exists": false }
+
+###
+# FORGOT PASSWORD
+POST http://localhost:8061/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "test@example.com"
+}
+###
+#Réponse : { "success": true, "message": "Si cet email existe, un lien de réinitialisation a été envoyé." }
